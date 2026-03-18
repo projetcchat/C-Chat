@@ -91,6 +91,36 @@ Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used b
 
 Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
 
+### `artifacts/c-chat` (`@workspace/c-chat`)
+
+**C-Chat** — Futuristic dark-mode mobile messaging app built with Expo/React Native.
+
+**Design system**: Dark-only (`#050508` bg), neon violet (`#7C3AED`) + cyan (`#06B6D4`) accents, glassmorphism, Inter font. No emojis in UI.
+
+**Screens (5 tabs)**:
+- `app/(tabs)/index.tsx` — Chats list with real-time polling, search, new conversation modal (ephemeral + group toggles)
+- `app/(tabs)/activity.tsx` — Mentions/replies/reactions activity feed with filter chips
+- `app/(tabs)/smart.tsx` — Smart AI hub with hero card, feature grid, AI conversation list
+- `app/(tabs)/contacts.tsx` — Alphabetically sorted contacts with presence status indicators
+- `app/(tabs)/profile.tsx` — User profile with presence mode selector, settings toggles, bio editing
+
+**Detail screens**:
+- `app/chat/[id].tsx` — Chat conversation with inverted FlatList, reply threading, ephemeral/private/important message modes, AI reply suggestions, typing indicator
+- `app/smart/[id].tsx` — AI chat with real-time SSE streaming, cursor animation, prompt suggestions
+
+**Components**: `CChatLogo`, `AvatarCircle` (with presence dot), `ConversationItem` (press animations + haptics), `MessageBubble` (reply threads, private mode, expiry), `TypingIndicator` (animated 3-dot bounce), `ErrorBoundary`
+
+**Backend routes** (in `artifacts/api-server`):
+- `/api/chat/conversations` — CRUD for conversations
+- `/api/chat/conversations/:id/messages` — Message CRUD
+- `/api/chat/contacts` — Contact management
+- `/api/chat/profile` — User profile GET/PUT
+- `/api/openai/conversations` — AI conversation CRUD
+- `/api/openai/conversations/:id/messages` — AI chat (SSE streaming)
+- `/api/openai/smart/summarize|suggest-replies|translate` — Smart features
+
+**Database schemas**: `conversations`, `messages`, `contacts`, `profile` tables
+
 ### `scripts` (`@workspace/scripts`)
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.

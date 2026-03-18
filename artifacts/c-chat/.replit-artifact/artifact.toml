@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "C-Chat"
+version = "1.0.0"
+id = "artifacts/c-chat"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+localPort = 22532
+name = "expo"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/c-chat run dev"
+
+[services.env]
+PORT = "22532"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/c-chat", "run", "build"]
+run = ["pnpm", "--filter", "@workspace/c-chat", "run", "serve"]
